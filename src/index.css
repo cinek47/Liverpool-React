@@ -1,0 +1,63 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; }
+.app { min-height: 100vh; background: #f5f5f5; color: #242424; display: flex; flex-direction: column; }
+.app.dark { background: #191919; color: #f5f5f5; }
+.header { background: #c8102e; color: white; text-align: center; padding: 24px 12px; }
+.header h1 { margin: 0 0 6px; }
+.header p { margin: 0; }
+.navigation { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; background: #930c23; padding: 14px; }
+.navigation a, .navigation button { color: white; font: inherit; padding: 9px 12px; border: 0; border-radius: 6px; background: transparent; text-decoration: none; cursor: pointer; }
+.navigation a.active, .navigation a:hover, .navigation button:hover { background: #c8102e; }
+.container { width: min(100%, 1050px); margin: 0 auto; padding: 24px; flex: 1; }
+.container h2 { margin-top: 0; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+.card { background: white; border: 1px solid #ddd; border-radius: 9px; padding: 18px; margin-top: 12px; }
+.dark .card { background: #303030; border-color: #555; }
+.card h3 { margin-top: 0; }
+.form { max-width: 500px; display: flex; flex-direction: column; gap: 9px; margin: 26px 0; }
+input, textarea { width: 100%; padding: 10px; font: inherit; border: 1px solid #aaa; border-radius: 5px; }
+textarea { min-height: 80px; }
+.form button, .search-box button { background: #c8102e; color: white; border: 0; border-radius: 5px; padding: 10px 15px; cursor: pointer; }
+.search-box { display: flex; gap: 10px; margin: 20px 0; }
+.search-box input { flex: 1; }
+.error { color: #e11d48; font-weight: bold; }
+.notice { color: #bf1739; padding: 12px; border: 1px solid currentColor; border-radius: 6px; margin: 12px 0; }
+.dark .notice { color: #ffa8b6; }
+footer { background: #930c23; text-align: center; color: white; padding: 14px; }
+@media (max-width: 700px) { .grid { grid-template-columns: 1fr; } .container { padding: 16px; } .search-box { flex-direction: column; } }
+
+/* Przełącznik motywu znajduje się w prawym górnym rogu na każdej stronie. */
+.header { position: relative; min-height: 100px; display: flex; align-items: center; justify-content: center; }
+.theme-switch { position: absolute; right: 24px; top: 24px; display: flex; align-items: center; gap: 9px; color: white; cursor: pointer; }
+.theme-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch-track { width: 48px; height: 26px; border-radius: 20px; background: #e4e4e4; display: flex; align-items: center; padding: 3px; transition: background .2s; }
+.switch-thumb { width: 20px; height: 20px; border-radius: 50%; background: #930c23; transition: transform .2s; }
+.theme-switch input:checked + .switch-track { background: #4a2230; }
+.theme-switch input:checked + .switch-track .switch-thumb { transform: translateX(22px); background: white; }
+.theme-switch input:focus-visible + .switch-track { outline: 3px solid white; outline-offset: 3px; }
+
+/* Filtr dla poprzednich i następnych meczów. */
+.match-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+.match-filters button { border: 1px solid #c8102e; background: transparent; color: inherit; border-radius: 6px; padding: 9px 16px; font: inherit; cursor: pointer; }
+.match-filters button.selected { background: #c8102e; color: white; }
+.match-filters button:hover { border-color: #930c23; }
+
+@media (max-width: 700px) {
+  .header { min-height: 125px; align-items: flex-end; padding-bottom: 20px; }
+  .theme-switch { top: 12px; right: 14px; }
+  .header-title h1 { font-size: 24px; }
+}
+.club-description {
+  line-height: 1.8;
+  margin: 20px 0 30px;
+  padding: 20px;
+  font-size: 16px;
+  text-align: justify;
+}
+.club-description p {
+  margin-bottom: 18px;
+}
+
+.club-description p:last-child {
+  margin-bottom: 0;
+}
